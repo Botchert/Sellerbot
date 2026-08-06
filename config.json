@@ -1,0 +1,8 @@
+{
+    "bot_token": "8744080788:AAFEhYnr9VcEXzPD19b16NFJk_ABha0vCZc",
+    "channel_id": "-1004341626297",
+    "margin_percent": 5,
+    "admin_ids": [],
+    "delay_between_messages": 0.1,
+    "no_price_text": "Цена по запросу"
+}

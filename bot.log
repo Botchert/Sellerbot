@@ -1,0 +1,48 @@
+2026-08-07 02:58:08,714 [ERROR] ❌ Укажите токен бота в config.json (поле bot_token)
+2026-08-07 02:58:09,149 [ERROR] ❌ Укажите токен бота в config.json (поле bot_token)
+2026-08-07 02:59:05,957 [INFO] 🚀 Бот запущен!
+2026-08-07 02:59:05,957 [INFO] 📺 Канал: -1004341626297
+2026-08-07 02:59:05,957 [INFO] 💹 Наценка: 5%
+2026-08-07 03:00:55,877 [WARNING] Ошибка для 07959-30000: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:56,099 [WARNING] Ошибка для 100х170х2: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:56,317 [WARNING] Ошибка для 10490946: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:56,533 [WARNING] Ошибка для 120*105*12,5: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:56,751 [WARNING] Ошибка для 126-6671: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:56,980 [WARNING] Ошибка для 12851: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:57,199 [WARNING] Ошибка для 12852: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:57,423 [WARNING] Ошибка для 135-01-05100: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:57,644 [WARNING] Ошибка для 144-15-11290: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:57,864 [WARNING] Ошибка для 14X-911-1540: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:58,082 [WARNING] Ошибка для 1500-B: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:58,304 [WARNING] Ошибка для 1503727: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:58,525 [WARNING] Ошибка для 154-03-11682: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:58,742 [WARNING] Ошибка для 154-13-41160-SS: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:58,965 [WARNING] Ошибка для 154-15-44160: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:59,185 [WARNING] Ошибка для 154-15-45520: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:59,412 [WARNING] Ошибка для 154-15-49260: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:59,632 [WARNING] Ошибка для 154-30-01051: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:00:59,857 [WARNING] Ошибка для 156-54-23210: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:01:00,077 [WARNING] Ошибка для 167-2201: A request to the Telegram API was unsuccessful. Error code: 400. Description: Bad Request: chat not found
+2026-08-07 03:02:04,198 [INFO] 🚀 Бот запущен!
+2026-08-07 03:02:04,198 [INFO] 📺 Канал: -1004341626297
+2026-08-07 03:02:04,198 [INFO] 💹 Наценка: 5%
+2026-08-07 03:04:52,096 [WARNING] Ошибка для 07959-30000: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:52,312 [WARNING] Ошибка для 100х170х2: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:52,531 [WARNING] Ошибка для 10490946: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:52,748 [WARNING] Ошибка для 120*105*12,5: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:53,246 [WARNING] Ошибка для 126-6671: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:53,458 [WARNING] Ошибка для 12851: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:53,671 [WARNING] Ошибка для 12852: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:53,889 [WARNING] Ошибка для 135-01-05100: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:54,102 [WARNING] Ошибка для 144-15-11290: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:54,317 [WARNING] Ошибка для 14X-911-1540: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:54,533 [WARNING] Ошибка для 1500-B: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:55,027 [WARNING] Ошибка для 1503727: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:55,248 [WARNING] Ошибка для 154-03-11682: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:55,467 [WARNING] Ошибка для 154-13-41160-SS: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:55,683 [WARNING] Ошибка для 154-15-44160: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:55,902 [WARNING] Ошибка для 154-15-45520: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:56,117 [WARNING] Ошибка для 154-15-49260: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:56,350 [WARNING] Ошибка для 154-30-01051: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:56,565 [WARNING] Ошибка для 156-54-23210: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
+2026-08-07 03:04:56,779 [WARNING] Ошибка для 167-2201: A request to the Telegram API was unsuccessful. Error code: 403. Description: Forbidden: bot is not a member of the channel chat
