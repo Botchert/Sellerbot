@@ -1,0 +1,17 @@
+# Данные
+data/
+*.db
+
+# Конфиг с секретами
+config.json
+
+# Логи
+*.log
+bot.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
