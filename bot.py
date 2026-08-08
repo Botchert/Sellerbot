@@ -227,6 +227,7 @@ def cmd_recalc(message: types.Message):
     )
 
     updated = 0
+    skipped = 0
     errors = 0
 
     for i, product in enumerate(published):
@@ -257,6 +258,12 @@ def cmd_recalc(message: types.Message):
                 )
 
             updated += 1
+        except telebot.apihelper.ApiTelegramException as api_err:
+            if "message is not modified" in str(api_err):
+                skipped += 1
+            else:
+                logger.warning(f"Ошибка обновления {product['article']}: {api_err}")
+                errors += 1
         except Exception as e:
             logger.warning(f"Ошибка обновления {product['article']}: {e}")
             errors += 1
@@ -274,10 +281,17 @@ def cmd_recalc(message: types.Message):
 
         time.sleep(DELAY)
 
+    report_lines = [
+        "✅ Пересчёт завершён!",
+        f"🔄 Обновлено: <b>{updated}</b>",
+    ]
+    if skipped:
+        report_lines.append(f"⏭ Без изменений: <b>{skipped}</b>")
+    if errors:
+        report_lines.append(f"⚠️ Ошибок: <b>{errors}</b>")
+
     bot.edit_message_text(
-        text=f"✅ Пересчёт завершён!\n"
-             f"🔄 Обновлено: <b>{updated}</b>\n"
-             f"⚠️ Ошибок: <b>{errors}</b>",
+        text="\n".join(report_lines),
         chat_id=status_msg.chat.id,
         message_id=status_msg.message_id
     )
