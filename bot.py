@@ -144,8 +144,9 @@ def cmd_start(message: types.Message):
         "/find <i>артикул</i> — Найти товар\n"
         "/companies — Список компаний\n\n"
         "📤 <b>Загрузка прайса:</b>\n"
-        "Отправьте <code>.xlsx</code> с подписью — названием компании.\n"
-        "Пример: подпись <code>АвтоПарт</code>\n\n"
+        "Отправьте <code>.xlsx</code> — компания определяется:\n"
+        "• По <b>подписи</b> к файлу (caption)\n"
+        "• Или по <b>имени файла</b> (напр. <code>АвтоПитер.xlsx</code>)\n\n"
         "📸 <b>Медиафайлы:</b>\n"
         "Фото/видео с подписью = артикул товара.\n\n"
         f"💹 Наценка по умолчанию: <b>{default_m}%</b>\n"
@@ -386,10 +387,23 @@ def handle_document(message: types.Message):
     # Проверяем, это медиа-файл или прайс-лист
     is_media_file = "media" in doc.file_name.lower()
 
-    # Подпись = название компании
+    # Определяем компанию:
+    # 1) Из подписи (caption) к файлу
+    # 2) Из имени файла (без .xlsx)
     company = ""
-    if message.caption and not is_media_file:
-        company = message.caption.strip()
+    if not is_media_file:
+        if message.caption:
+            company = message.caption.strip()
+        else:
+            # Имя файла без расширения = компания
+            fname = doc.file_name
+            if fname.lower().endswith(".xlsx"):
+                fname = fname[:-5]
+            # Не используем дефолтные имена как компанию
+            skip_names = ["пример", "прайс", "price", "data", "file",
+                          "document", "книга", "лист", "sheet"]
+            if fname.lower().strip() not in skip_names:
+                company = fname.strip()
 
     status_msg = bot.reply_to(message, "⏳ Скачиваю и обрабатываю файл...")
 
