@@ -27,14 +27,27 @@ def calculate_price_with_margin(base_price: float, margin_percent: float) -> flo
     return base_price * (1 + margin_percent / 100)
 
 
-def format_product_post(product: dict, margin_percent: float,
+def get_margin_for_product(product: dict, margins: dict) -> float:
+    """
+    Получить маржу для конкретного товара.
+    Приоритет: маржа компании → дефолтная маржа.
+    
+    margins: {"default": 5, "КомпанияА": 10, ...}
+    """
+    company = product.get("company", "")
+    if company and company in margins:
+        return margins[company]
+    return margins.get("default", 5)
+
+
+def format_product_post(product: dict, margins,
                         no_price_text: str = "Цена по запросу") -> str:
     """
     Форматирует пост товара для Telegram (HTML разметка).
 
     Args:
-        product: dict с ключами article, name, manufacturer, quantity, base_price
-        margin_percent: наценка в процентах
+        product: dict с ключами article, name, manufacturer, quantity, base_price, company
+        margins: float (единая маржа) или dict (маржа по компаниям)
         no_price_text: текст для позиций без цены
 
     Returns:
@@ -45,6 +58,12 @@ def format_product_post(product: dict, margin_percent: float,
     manufacturer = product.get("manufacturer", "")
     quantity = product.get("quantity", 0)
     base_price = product.get("base_price")
+
+    # Определяем маржу
+    if isinstance(margins, dict):
+        margin_percent = get_margin_for_product(product, margins)
+    else:
+        margin_percent = float(margins)
 
     # Цена
     if base_price is not None and base_price > 0:
@@ -82,7 +101,7 @@ def format_product_post(product: dict, margin_percent: float,
         lines.append(f"🏭 Производитель: {manufacturer}")
 
     lines.extend([
-        f"📊 Наличие: {stock_str}",
+        f"📊 Наличие в РФ 🇷🇺: {stock_str}",
         f"💰 Цена: <b>{price_str}</b>",
         "━━━━━━━━━━━━━━━━",
     ])
@@ -93,28 +112,48 @@ def format_product_post(product: dict, margin_percent: float,
     return "\n".join(lines)
 
 
-def format_stats(stats: dict, margin_percent: float) -> str:
+def format_stats(stats: dict, margins) -> str:
     """Форматирует статистику для ответа админу."""
+    # Формируем строку маржи
+    if isinstance(margins, dict):
+        margin_lines = []
+        default_m = margins.get("default", 5)
+        margin_lines.append(f"  По умолчанию: <b>{default_m}%</b>")
+        for company, m in sorted(margins.items()):
+            if company != "default":
+                margin_lines.append(f"  {company}: <b>{m}%</b>")
+        margin_str = "\n".join(margin_lines)
+    else:
+        margin_str = f"  <b>{margins}%</b>"
+
+    companies = stats.get("companies", [])
+    companies_str = ", ".join(companies) if companies else "—"
+
     return (
         "📊 <b>Статистика канала</b>\n"
         "━━━━━━━━━━━━━━━━\n"
         f"📦 Всего позиций: <b>{stats['total']}</b>\n"
         f"📤 Опубликовано: <b>{stats['published']}</b>\n"
         f"🏭 Производителей: <b>{stats['manufacturers']}</b>\n"
-        f"💹 Текущая наценка: <b>{margin_percent}%</b>\n"
+        f"🏢 Компании: {companies_str}\n"
+        f"💹 Наценки:\n{margin_str}\n"
         f"🕐 Последнее обновление: {stats['last_updated']}"
     )
 
 
 def format_upload_report(added: int, updated: int, errors: int,
-                         skipped: int = 0) -> str:
+                         skipped: int = 0, company: str = "") -> str:
     """Форматирует отчёт о загрузке."""
     lines = [
         "✅ <b>Загрузка завершена</b>",
         "━━━━━━━━━━━━━━━━",
+    ]
+    if company:
+        lines.append(f"🏢 Компания: <b>{company}</b>")
+    lines.extend([
         f"🆕 Новых позиций: <b>{added}</b>",
         f"🔄 Обновлено: <b>{updated}</b>",
-    ]
+    ])
     if skipped:
         lines.append(f"⏭ Без изменений: <b>{skipped}</b>")
     if errors:
